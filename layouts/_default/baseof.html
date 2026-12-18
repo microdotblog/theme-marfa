@@ -3,7 +3,7 @@
 {{ partial "head.html" . }}
 <body>
   {{ partial "header.html" . }}
-  <section id="wrapper" {{ if and .File (eq .File.Dir "about/") }} class="bio" {{ end }}>
+  <section id="wrapper"{{ with .File }}{{ if eq .Dir "about/" }} class="bio"{{ end }}{{ end }}>
 	{{ block "main" . }}{{ end }}
   </section>
   {{ partial "footer.html" . }}
